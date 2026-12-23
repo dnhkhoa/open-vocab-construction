@@ -1,0 +1,58 @@
+{
+ "status": "validation-selected pilot; not confirmed on an independent reviewed set",
+ "detectors": {
+  "llmdet_base": {
+   "repo": "iSEE-Laboratory/llmdet_base",
+   "revision": "3537869413e7dca01cfd86d6ab10553b72e4fe29",
+   "prompt_mode": "joint",
+   "box_floor": 0.2,
+   "precision": "fp16"
+  },
+  "llmdet_large": {
+   "repo": "iSEE-Laboratory/llmdet_large",
+   "revision": "bec37f296f05b22f6c6b39bc05a6c611239f4e31",
+   "prompt_mode": "joint",
+   "box_floor": 0.2,
+   "precision": "fp32"
+  },
+  "llmdet_base_ft": {
+   "repo": "iSEE-Laboratory/llmdet_base",
+   "base_revision": "3537869413e7dca01cfd86d6ab10553b72e4fe29",
+   "local_dir": "outputs/claude_major_upgrade_20261210T1140Z/ft/F1_llmdet_base_fed_e6/ckpt_e6",
+   "sha256": "570806b73117f436844ea834da26c535d8ea70838e53ee16a44151036a4e7c61",
+   "training": "TRAIN split only, 6 epochs, federated prompts (scripts/ft_llmdet.py); epoch chosen on val",
+   "prompt_mode": "joint",
+   "box_floor": 0.2,
+   "precision": "fp16"
+  }
+ },
+ "app_profiles": {
+  "llmdet_ft_person": {
+   "detector": "llmdet_base_ft",
+   "display": 0.35,
+   "vest_crop": true,
+   "label": "Phân tích kỹ · LLMDet fine-tune + PPE theo người (thử nghiệm)"
+  },
+  "llmdet_person": {
+   "detector": "llmdet_base",
+   "display": 0.35,
+   "label": "LLMDet gốc (zero-shot) + PPE theo người (so sánh)"
+  }
+ },
+ "person_state": {
+  "s_person": 0.35,
+  "floor": 0.2,
+  "t_pos": 0.35,
+  "t_neg": 0.2,
+  "h_min": 48,
+  "max_cover": 0.5,
+  "min_overlap": 0.3
+ },
+ "vest_crop": {
+  "head": "vest_crop/head_v1/vest_crop_head.pt",
+  "sha256": "8cdb00e7e348118715f08658817488777eb35207e6ed9ef9b7ad9a43a66c84f2",
+  "clip_cache": "/root/.cache/clip",
+  "rule": "V3",
+  "trained_on": "TRAIN torso crops of GT persons (CSS + Construction-PPE); thresholds from held-out train groups"
+ }
+}

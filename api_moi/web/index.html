@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construction Site Safety</title>
+<meta name="claude:search" content="Checks hard hats and safety vests in construction site photos. The user picks a photo, reviews each person who may be missing PPE, confirms or marks a false alarm, then downloads the result. Also called PPE detection demo.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <button id="home" class="brand" aria-label="Back to start"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0z"/><path d="M2 16h20v3H2z"/></svg><span>Construction Site Safety</span></button>
+  <button id="conn" class="conn"><i></i><span>Sample data</span></button>
+</header>
+
+<main id="start">
+  <div class="intro">
+    <h1>Who is missing a hard&nbsp;hat or safety&nbsp;vest?</h1>
+    <div class="acts"><button class="main" id="pick">Choose photo</button><button class="text" id="try">View sample</button></div>
+  </div>
+  <img class="scene" src="assets/site.svg" alt="Illustration of a construction site with four workers">
+</main>
+
+<main id="work" hidden>
+  <section class="stage">
+    <div class="canvas" id="canvas"><div class="photo" id="photo"><img id="img" alt="Photo being checked"><svg id="over" aria-hidden="true"></svg><div id="tags"></div></div>
+      <button class="zoomout" id="zoomout" hidden>Show full photo</button>
+      <div class="busy" id="busy" hidden role="status"><span></span>Analyzing</div></div>
+    <form id="ask">
+      <input id="prompt" autocomplete="off" aria-label="Find more objects" placeholder="Find more: excavator, ladder">
+      <div class="seg" id="profile" role="radiogroup" aria-label="Mode"></div>
+      <button class="main" id="go">Analyze</button>
+    </form>
+  </section>
+  <aside>
+    <div class="sum"><h2 id="head"></h2><p id="sub"></p></div>
+    <div class="seg wide" id="view" role="radiogroup" aria-label="View"></div>
+    <div id="list"></div>
+    <footer>
+      <button class="text" id="mask" aria-pressed="false">Masks</button>
+      <button class="text" id="jpg">Download photo</button>
+      <button class="text" id="json">Download JSON</button>
+      <button class="text" id="other">New photo</button>
+    </footer>
+  </aside>
+</main>
+
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div id="drop" hidden>Drop the photo here</div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dlgt"><form id="cfg">
+  <h2 id="dlgt">Connect the model</h2>
+  <label for="url">API address</label><input id="url" type="url" placeholder="http://127.0.0.1:17080" autocomplete="off">
+  <label for="key">Access key (optional)</label><input id="key" type="password" autocomplete="off">
+  <p id="msg" role="status"></p>
+  <div class="acts"><button class="main" id="save">Connect</button><button type="button" class="text" id="off">Use sample data</button><button type="button" class="text" id="close">Close</button></div>
+</form></dialog>
+
+<script src="config.js"></script><script src="samples.js"></script><script src="api.js"></script><script src="app.js"></script>
+</body></html>

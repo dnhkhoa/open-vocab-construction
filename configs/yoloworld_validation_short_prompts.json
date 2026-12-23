@@ -1,0 +1,13 @@
+{
+  "hardhat": "hard hat",
+  "no_hardhat": "head without a hard hat",
+  "vest": "safety vest",
+  "no_vest": "upper torso without a safety vest",
+  "mask": "face mask",
+  "no_mask": "unmasked face",
+  "gloves": "work gloves",
+  "boots": "work boots",
+  "goggles": "safety goggles",
+  "safety_cone": "traffic cone",
+  "machinery": "construction equipment"
+}

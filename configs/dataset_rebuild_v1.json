@@ -1,0 +1,31 @@
+{
+  "version": "unified16_rebuild_candidate_v1",
+  "pool_version": "annotation_pool16_rebuild_v1",
+  "review_status": "source_annotations_pending_semantic_review",
+  "sources": {
+    "css": {
+      "revision": "Roboflow CSS v28 export; Kaggle dataset version 3",
+      "reference": "https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety/dataset/28",
+      "root": "kaggle/datasets/snehilsanyal/construction-site-safety-image-dataset-roboflow/versions/3/css-data",
+      "layout": "split_images_labels",
+      "counts": {"train": 2605, "val": 114, "test": 82},
+      "mapping": {"Hardhat": "hardhat", "Mask": "mask", "NO-Hardhat": "no_hardhat", "NO-Mask": "no_mask", "NO-Safety Vest": "no_vest", "Person": "person", "Safety Cone": "safety_cone", "Safety Vest": "vest", "machinery": "machinery", "vehicle": "vehicle"}
+    },
+    "construction_ppe": {
+      "revision": "Ultralytics November 3, 2026 release; 1000 images; 12 classes",
+      "reference": "https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip",
+      "root": "ultralytics_20261103/construction-ppe",
+      "layout": "images_labels_split",
+      "counts": {"train": 800, "val": 200},
+      "mapping": {"helmet": "hardhat", "gloves": "gloves", "vest": "vest", "boots": "boots", "goggles": "goggles", "Person": "person", "no_helmet": "no_hardhat", "no_goggle": "no_goggle", "no_gloves": "no_gloves", "no_boots": "no_boots", "forklift": "machinery", "no_vest": "no_vest"}
+    },
+    "pictor": {
+      "revision": "Pictor-v3 crowd-sourced Drive archive, Approach 1 author labels",
+      "reference": "https://github.com/ciber-lab/pictor-ppe",
+      "root": "pictor_images",
+      "layout": "pictor_approach1",
+      "counts": {"train": 502, "val": 120, "test": 152, "unassigned": 10},
+      "mapping": {"hat": "hardhat", "vest": "vest", "worker": "person"}
+    }
+  }
+}

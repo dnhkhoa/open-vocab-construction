@@ -1,0 +1,22 @@
+{
+  "status": "provisional",
+  "categories": [
+    [0,"person","person",true],
+    [1,"hardhat","safety helmet",true],
+    [2,"no_hardhat","human head without a safety helmet",false],
+    [3,"vest","reflective safety vest",true],
+    [4,"no_vest","human upper body without a safety vest",false],
+    [5,"mask","protective face mask",true],
+    [6,"no_mask","human face without a protective mask",false],
+    [7,"gloves","protective gloves",true],
+    [8,"no_gloves",null,false],
+    [9,"boots","safety boots",true],
+    [10,"no_boots",null,false],
+    [11,"goggles","safety goggles",true],
+    [12,"no_goggle",null,false],
+    [13,"safety_cone","traffic safety cone",true],
+    [14,"machinery","construction machinery",true],
+    [15,"vehicle","vehicle",true]
+  ],
+  "prompt_v3_overrides": {"4":"upper torso without a reflective safety vest"}
+}

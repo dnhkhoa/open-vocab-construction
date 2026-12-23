@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giám sát PPE | Phân tích ảnh</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <span class="mark" aria-hidden="true">+</span>
+    <span class="brand">Giám sát PPE</span>
+    <span class="top-note">An toàn công trường</span>
+  </div></header>
+  <main>
+    <section class="intro"><h1>Phân tích ảnh công trường</h1>
+      <p>Nhận diện người và trang bị bảo hộ trong một ảnh.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel image-panel" aria-label="Ảnh phân tích">
+        <div class="panel-header">
+          <h2>Ảnh</h2>
+          <div class="tabs" role="group" aria-label="Chọn ảnh hiển thị">
+            <button type="button" id="original-tab" aria-pressed="true" disabled>Ảnh gốc</button>
+            <button type="button" id="result-tab" aria-pressed="false" disabled>Kết quả</button>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <div id="drop-copy" class="drop-copy">
+            <span class="image-mark" aria-hidden="true">↑</span>
+            <strong>Kéo ảnh vào đây</strong>
+            <label for="photo" class="pick button">Chọn ảnh</label>
+            <span class="muted">JPG hoặc PNG · Tối đa 12 MB, 16 MP</span>
+          </div>
+          <img id="preview" alt="" hidden>
+        </div>
+        <div class="image-footer">
+          <span id="filename" class="file-name">Chưa chọn ảnh</span>
+          <label for="photo" id="change-file" class="text-button" hidden>Đổi ảnh</label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Chọn một ảnh JPG hoặc PNG">
+        </div>
+      </section>
+      <aside class="sidebar">
+        <form class="panel controls" id="analyze-form">
+          <h2>Thiết lập phân tích</h2>
+          <label class="field" for="profile">Mô hình</label>
+          <select id="profile" name="profile">
+            <option value="adaptive">YOLO-World · Tự chọn độ phân giải</option>
+            <option value="multiscale">YOLO-World · Hai độ phân giải</option>
+            <option value="dino">Grounding DINO</option>
+            <option value="llmdet_ft_person">Phân tích kỹ · LLMDet fine-tune + PPE theo người (thử nghiệm)</option>
+            <option value="llmdet_person">LLMDet gốc (zero-shot) + PPE theo người (so sánh)</option>
+          </select>
+          <label class="check"><input id="masks" type="checkbox">
+            <span><strong>Vẽ mask bằng SAM 2</strong>
+              <small>Thêm vùng phân đoạn cho trang bị và đối tượng đủ điều kiện.</small></span>
+          </label>
+          <button class="primary" id="analyze" type="submit" disabled>Phân tích ảnh</button>
+          <p class="message" id="status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="panel output" id="output" hidden aria-labelledby="results-heading">
+          <h2 id="results-heading">Kết quả</h2>
+          <div class="counts">
+            <div><strong id="detection-count">0</strong><span>Box</span></div>
+            <div><strong id="mask-count">0</strong><span>Mask</span></div>
+            <div><strong id="review-count">0</strong><span>Cần kiểm tra</span></div>
+          </div>
+          <p class="review-note" id="review-note" hidden>Các box trạng thái thiếu PPE cần người xem xác nhận.</p>
+          <p class="muted" id="mask-note" hidden></p>
+          <div id="labels" class="labels"></div>
+          <div id="persons" class="labels" hidden></div>
+          <details><summary>Thời gian xử lý</summary><dl id="timings"></dl></details>
+          <div class="exports">
+            <button id="download-image" type="button">Tải ảnh kết quả</button>
+            <button id="download-json" type="button">Tải JSON</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

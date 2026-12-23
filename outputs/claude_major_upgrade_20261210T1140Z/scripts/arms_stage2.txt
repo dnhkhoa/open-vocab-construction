@@ -1,0 +1,3 @@
+A4h_llmdet_base_joint_fp16 iSEE-Laboratory/llmdet_base 3537869413e7dca01cfd86d6ab10553b72e4fe29 joint fp16
+A5h_llmdet_large_joint_fp16 iSEE-Laboratory/llmdet_large bec37f296f05b22f6c6b39bc05a6c611239f4e31 joint fp16
+A4p_llmdet_base_per_phrase iSEE-Laboratory/llmdet_base 3537869413e7dca01cfd86d6ab10553b72e4fe29 per_phrase fp32

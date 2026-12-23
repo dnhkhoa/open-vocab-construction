@@ -1,0 +1,21 @@
+{
+ "head": {
+  "rel_xyxy": [
+   0.272504577601653,
+   0.011715463116787835,
+   0.7313725490196075,
+   0.19280987346692222
+  ],
+  "n_train": 8075
+ },
+ "torso": {
+  "rel_xyxy": [
+   0.12667414067529315,
+   0.17644290225095852,
+   0.8789808917197452,
+   0.6666666666666666
+  ],
+  "n_train": 8655
+ },
+ "source": "median relative band of hardhat/no_hardhat (head) and vest/no_vest (torso) GT inside the owning GT person, TRAIN split only"
+}
