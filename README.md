@@ -44,6 +44,7 @@ scored on the test split. There are no ground-truth masks, so segmentation quali
 | `outputs/claude_major_upgrade_20261210T1140Z/scripts/` | Fine-tuning, torso classifier, evaluation |
 | `configs/` | Classes, dataset sources, pinned model revisions |
 | `tests/` | Unit tests |
+| `evidence/` | Raw training log, settings and metric files behind the results |
 | `docs/`, `PROJECT_CONTEXT.md` | Dataset, method and scope notes |
 
 The long folder name under `outputs/` is kept because the code loads files from that path.

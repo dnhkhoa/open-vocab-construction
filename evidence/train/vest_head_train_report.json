@@ -1,0 +1,26 @@
+{
+ "train_crops": 9800,
+ "heldout_persons": 1439,
+ "class_balance_train_has_vest": 0.49775511026382446,
+ "class_balance_heldout_has_vest": 0.4579569101333618,
+ "heldout_auc_logreg": 0.9522995214194,
+ "heldout_auc_clip_zero_shot": 0.7686490798023423,
+ "heldout_acc_at_0.5": 0.8763029881862404,
+ "hi": 0.6797999739646912,
+ "lo": 0.38109999895095825,
+ "torso_rel_xyxy": [
+  0.12667414067529315,
+  0.17644290225095852,
+  0.8789808917197452,
+  0.6666666666666666
+ ],
+ "pad": 0.1,
+ "clip": "ViT-B/32 (openai, local cache)",
+ "zero_shot_text": [
+  "a photo of a worker wearing a high-visibility reflective safety vest",
+  "a photo of a worker wearing ordinary clothes without a safety vest"
+ ],
+ "threshold_targets": "hi: precision(has)>=0.95; lo: precision(no vest)>=0.90",
+ "heldout_share_hi": 0.3537178596247394,
+ "heldout_share_lo": 0.5149409312022237
+}

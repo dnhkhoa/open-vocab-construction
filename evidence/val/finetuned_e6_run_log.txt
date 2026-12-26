@@ -1,0 +1,8 @@
+ckpt_e6 joint 1/329 46 boxes 681 ms
+ckpt_e6 joint 50/329 10 boxes 98 ms
+ckpt_e6 joint 100/329 0 boxes 99 ms
+ckpt_e6 joint 150/329 12 boxes 141 ms
+ckpt_e6 joint 200/329 25 boxes 118 ms
+ckpt_e6 joint 250/329 45 boxes 119 ms
+ckpt_e6 joint 300/329 7 boxes 119 ms
+ckpt_e6 joint 329/329 42 boxes 118 ms
