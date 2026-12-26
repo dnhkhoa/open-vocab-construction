@@ -15,7 +15,26 @@ Two modes are available in the web UI:
 
 ## Results
 
-Measured on the 329-image validation split:
+**Test split**, 336 images, scored once with the epoch, prompts, thresholds and rules already fixed:
+
+| Model | Boxes kept from | AP50 | AP50:95 |
+|---|---:|---:|---:|
+| YOLO-World v2-s | 0.25 | 17.14 | 13.07 |
+| Grounding DINO tiny | 0.35 | 36.22 | 27.55 |
+| LLMDet-base, zero-shot | 0.35 | 39.20 | 29.07 |
+| **LLMDet-base, fine-tuned (epoch 6)** | 0.35 | **61.00** | **42.35** |
+| LLMDet-base, zero-shot | 0.20 | 42.35 | 30.94 |
+| **LLMDet-base, fine-tuned (epoch 6)** | 0.20 | **63.16** | **43.27** |
+
+A lower cut-off raises AP, so compare models at a similar one. Grounding DINO was prompted one phrase
+at a time and both baselines ran in fp32; LLMDet used one joint prompt in fp16.
+
+| Per-person warning on test (fine-tuned) | Precision | Recall |
+|---|---:|---:|
+| Possibly missing hard hat | 83.3% (105/126) | 82.0% (105/128) |
+| Possibly missing vest, with the CLIP check used in the app | 95.5% (106/111) | 74.1% (106/143) |
+
+**Validation split**, 329 images, used to choose the epoch and rules:
 
 | Model | AP50 | AP50:95 |
 |---|---:|---:|
@@ -24,14 +43,8 @@ Measured on the 329-image validation split:
 | LLMDet-base, zero-shot | 45.29 | 33.24 |
 | **LLMDet-base, fine-tuned (epoch 6)** | **67.61** | **46.74** |
 
-| Per-person warning (fine-tuned) | Precision | Recall |
-|---|---:|---:|
-| Possibly missing hard hat | 81.5% | 87.1% |
-| Possibly missing vest | 94.4% | 80.2% |
-
-The epoch and rules were chosen on this same split, whose labels come from the upstream datasets and
-have not been fully reviewed, so these numbers may be optimistic. The fine-tuned model has not been
-scored on the test split. There are no ground-truth masks, so segmentation quality is not measured.
+Labels in both splits come from the upstream datasets and have not been fully reviewed. There are no
+ground-truth masks, so segmentation quality is not measured. Raw files are in [evidence/](evidence/).
 
 ## Repository layout
 

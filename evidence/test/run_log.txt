@@ -1,0 +1,35 @@
+570806b73117f436844ea834da26c535d8ea70838e53ee16a44151036a4e7c61  outputs/claude_major_upgrade_20261210T1140Z/ft/F1_llmdet_base_fed_e6/ckpt_e6/model.safetensors
+8cdb00e7e348118715f08658817488777eb35207e6ed9ef9b7ad9a43a66c84f2  outputs/claude_major_upgrade_20261210T1140Z/vest_crop/head_v1/vest_crop_head.pt
+f1176e5cfd5291073ab0876cec6f85ceb49f22d20b16c80942387702d6709c71  data/processed/unified16_rebuild_candidate_v1/annotations/instances_test.json
+639c637b9a872d9ccdea5ae43ead2b9f525224aa5231ce35929637a0729bae87  data/processed/unified16_rebuild_candidate_v1/annotations/instances_train.json
+0cbce4a71a9aaa810eff034abc429905bcca0187bbf7e6458894c002e403017d  outputs/claude_major_upgrade_20261210T1140Z/scripts_test/eval_runs.py
+e1305521bf35d09aadfc1406240f3cea8d753d25cf66a5bd15704d764a672769  outputs/claude_major_upgrade_20261210T1140Z/scripts_test/hf_ovd_run.py
+a96d2892b8bbf0d05d44d66315954f7b1adce62957ad6c89c065de7f50e20529  outputs/claude_major_upgrade_20261210T1140Z/scripts_test/person_state_v2.py
+681a3000a8451d5aa5a8038f886a7d86e4f5c096a037bbc4981afc8ae4bdf752  outputs/claude_major_upgrade_20261210T1140Z/scripts_test/vest_crop.py
+NVIDIA GeForce RTX 4090, 595.104.02
+ckpt_e6 joint 1/336 9 boxes 850 ms
+ckpt_e6 joint 50/336 5 boxes 131 ms
+ckpt_e6 joint 100/336 16 boxes 171 ms
+ckpt_e6 joint 150/336 15 boxes 186 ms
+ckpt_e6 joint 200/336 34 boxes 152 ms
+ckpt_e6 joint 250/336 6 boxes 143 ms
+ckpt_e6 joint 300/336 5 boxes 148 ms
+ckpt_e6 joint 336/336 4 boxes 158 ms
+/workspace/open_vocab_construction_safety/.venv-runtime/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 1/336 9 boxes 790 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 50/336 19 boxes 128 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 100/336 20 boxes 172 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 150/336 31 boxes 187 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 200/336 34 boxes 152 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 250/336 15 boxes 156 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 300/336 14 boxes 160 ms
+3537869413e7dca01cfd86d6ab10553b72e4fe29 joint 336/336 13 boxes 148 ms
+/workspace/open_vocab_construction_safety/.venv-runtime/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+F1_e6                        boxes=  7183 std AP50= 63.16 AP= 43.27 APs=20.55 | src-aware AP50= 75.95 AP= 49.34
+F1_e6_cut035                 boxes=  3950 std AP50= 61.00 AP= 42.35 APs=19.51 | src-aware AP50= 72.55 AP= 47.92
+ZS_base                      boxes=  8150 std AP50= 42.35 AP= 30.94 APs=10.69 | src-aware AP50= 52.40 AP= 37.75
+ZS_base_cut035               boxes=  3731 std AP50= 39.20 AP= 29.07 APs= 9.26 | src-aware AP50= 47.68 AP= 35.04
+DONE
+RC 0
